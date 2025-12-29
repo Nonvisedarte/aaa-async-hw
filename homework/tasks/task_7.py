@@ -1,5 +1,6 @@
 import abc
 import asyncio
+from threadpoolctl import threadpool_limits
 
 
 class AbstractModel:
@@ -20,3 +21,8 @@ class Handler:
         # отличается от времени исполнения нескольких таких корутин, запущенных конкурентно.
         #
         # YOU CODE GOES HERE
+        def run():
+            with threadpool_limits(limits=1):
+                self._model.compute()
+
+        await asyncio.to_thread(run)
